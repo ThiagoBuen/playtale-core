@@ -2,21 +2,30 @@ package com.playtale.playtale_core.domain.user;
 
 import com.playtale.playtale_core.domain.profile.UserProfile;
 import com.playtale.playtale_core.domain.profile.UserType;
+import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Objects;
 import java.util.UUID;
 
+@Entity
+@Table(name = "tb_user")
 public class User implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private String userName;
     private String userEmail;
     private String documentNumber;
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_profile",
+                referencedColumnName = "id")
     private UserProfile userProfile;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private UserType userType;
 
     public User() {
@@ -28,6 +37,8 @@ public class User implements Serializable {
         this.userName = userName;
         this.userEmail = userEmail;
         this.documentNumber = documentNumber;
+        this.userProfile = new UserProfile(null, "Test bio");
+        this.userType = UserType.ACTIVE;
     }
 
     public UUID getId() {
@@ -80,14 +91,14 @@ public class User implements Serializable {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        User user = (User) o;
-        return Objects.equals(id, user.id);
+        if (this == o) return false;
+        if (!(o instanceof User that)) return false;
+        return id != null && id.equals(that.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(id);
+        return User.class.hashCode();
     }
 
 
