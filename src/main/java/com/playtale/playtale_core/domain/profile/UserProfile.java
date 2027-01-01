@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -17,9 +18,17 @@ public class UserProfile implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    private UUID userProfileId;
 
-    private String bio;
+    private String userProfileBio;
+
+    private UserWatchlist userWatchlist;
+
+    private UserReputation userReputation;
+
+    private List<UserRating> userRating;
+
+    private FavoriteUserContent favoriteUserContent;
 
     public UserProfile() {
     }
